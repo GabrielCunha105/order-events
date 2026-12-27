@@ -8,3 +8,10 @@ cp .env.example .env
 docker compose up -d
 docker compose ps # expect "healthy"
 ```
+
+### Creating an Order
+
+```shell
+curl -si -X POST localhost:8080/orders -H 'Content-Type: application/json' \
+  -d '{"customerId":"8b5e0f0a-6a1e-4d3c-9a71-0b9f5c9d2e11","items":[{"sku":"A-1","quantity":2,"unitPriceCents":1500}],"totalCents":3000}'
+```
