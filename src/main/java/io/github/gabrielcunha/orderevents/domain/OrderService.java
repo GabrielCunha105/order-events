@@ -3,16 +3,17 @@ package io.github.gabrielcunha.orderevents.domain;
 import io.github.gabrielcunha.orderevents.events.OrderCreated;
 import io.github.gabrielcunha.orderevents.events.OrderEventPublisher;
 import io.github.gabrielcunha.orderevents.persistence.OrderRepository;
+import io.github.gabrielcunha.orderevents.persistence.ProcessedEventRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
-import java.util.UUID;
+import org.springframework.transaction.annotation.Transactional;
 
 @RequiredArgsConstructor
 @Service
 public class OrderService {
 
     private final OrderRepository orderRepository;
+    private final ProcessedEventRepository processedEventRepository;
     private final OrderEventPublisher orderEventPublisher;
 
     public void create(Order order) {
@@ -20,7 +21,14 @@ public class OrderService {
         orderEventPublisher.publish(OrderCreated.fromOrder(order));
     }
 
-    public boolean markProcessed(UUID orderId) {
-        return orderRepository.markProcessed(orderId);
+    @Transactional
+    public boolean processEvent(OrderCreated event) {
+        orderRepository.findById(event.orderId())
+                .orElseThrow(() -> new IllegalStateException("unknown order " + event.orderId()));
+
+        if (!processedEventRepository.record(event.eventId())) {
+            return false;
+        }
+        return orderRepository.markProcessed(event.orderId());
     }
 }
