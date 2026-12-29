@@ -16,11 +16,11 @@ public class OrderEventConsumer {
 
     @KafkaListener(topics = KafkaTopicsConfig.ORDERS_V1)
     public void onMessage(OrderCreated orderCreated) {
-        boolean transitioned = orderService.markProcessed(orderCreated.orderId());
-        if (transitioned) {
+        boolean processed = orderService.processEvent(orderCreated);
+        if (processed) {
             log.info("processed eventId={} orderId={}", orderCreated.eventId(), orderCreated.orderId());
         } else {
-            log.info("no-op (already processed or unknown order) eventId={} orderId={}",
+            log.info("no-op (already processed) eventId={} orderId={}",
                     orderCreated.eventId(), orderCreated.orderId());
         }
     }
