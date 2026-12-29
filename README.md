@@ -15,3 +15,9 @@ docker compose ps # expect "healthy"
 curl -si -X POST localhost:8080/orders -H 'Content-Type: application/json' \
   -d '{"customerId":"8b5e0f0a-6a1e-4d3c-9a71-0b9f5c9d2e11","items":[{"sku":"A-1","quantity":2,"unitPriceCents":1500}],"totalCents":3000}'
 ```
+
+## What happens on failure
+* **Processing fails before database commit**: Nothing changes -> Event goes to retry
+* **Processing fails after database commit**: Order is processed in the database -> Event goes to retry -> No-op (idempotent consumer)
+* **Poisoned event in Kafka topic** -> processing fails repeatedly -> goes to DLT
+* **Kafka message with malformed JSON**: Not handled yet, will block the partition
