@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 public record OrderItem(
-        @NotNull @NotBlank String sku,
+        @NotBlank String sku,
         @NotNull @Min(1) Integer quantity,
         @NotNull @Positive Integer unitPriceCents
 ) {

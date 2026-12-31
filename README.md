@@ -21,3 +21,17 @@ curl -si -X POST localhost:8080/orders -H 'Content-Type: application/json' \
 * **Processing fails after database commit**: Order is processed in the database -> Event goes to retry -> No-op (idempotent consumer)
 * **Poisoned event in Kafka topic** -> processing fails repeatedly -> goes to DLT
 * **Kafka message with malformed JSON**: Not handled yet, will block the partition
+
+### Reprocessing
+Records are processed at least once. A record processed but not yet committed can be redelivered. `ack-mode=record` bounds the replay window to one record. The idempotent consumer makes the replay harmless.
+
+
+## Tests
+
+```shell
+mvn verify
+```
+* **OrderApiIntegrationTests**: REST API validation tests
+* **OrderServiceIntegrationTests**: Idempotency
+* **OrderEventFlowIntegrationTests**: End-to-end validation
+* **ConsumerDistributionIntegrationTests**: *Not implemented yet*
