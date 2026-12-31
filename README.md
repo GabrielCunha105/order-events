@@ -1,4 +1,7 @@
 # order-events
+
+![CI](https://github.com/GabrielCunha105/order-events/actions/workflows/ci.yml/badge.svg?branch=main)
+
 A small order service in Java that accepts an order over REST, publishes an OrderCreated event to Kafka, and has a consumer that applies the event to a PostgreSQL database with idempotency, retries and a dead-letter topic.
 
 ## How to run
@@ -27,6 +30,8 @@ Records are processed at least once. A record processed but not yet committed ca
 
 
 ## Tests
+CI runs the suite on every push/PR.   
+Images published to `ghcr.io/<owner>/order-events:<sha>` on `main`.
 
 ```shell
 mvn verify
