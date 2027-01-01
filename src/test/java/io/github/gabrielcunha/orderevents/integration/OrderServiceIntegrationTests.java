@@ -44,6 +44,7 @@ class OrderServiceIntegrationTests {
 
     @Test
     void unknownOrderThrows() {
+        assertThat(true).isFalse();
         OrderCreated event = new OrderCreated(UUID.randomUUID(), UUID.randomUUID(),
                                               UUID.randomUUID(), List.of(new OrderItem("A-1", 1, 100)), 100L, Instant.now());
         assertThatThrownBy(() -> orderService.processEvent(event))
