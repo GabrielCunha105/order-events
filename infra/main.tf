@@ -1,0 +1,16 @@
+terraform {
+  required_version = ">= 1.9"
+
+  required_providers {
+    docker = {
+      source  = "kreuzwerker/docker"
+      version = "~> 4.7"
+    }
+  }
+}
+
+provider "docker" {}
+
+resource "docker_network" "orders" {
+  name = "${var.project_name}-network"
+}

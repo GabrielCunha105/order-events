@@ -16,6 +16,14 @@ buildNumber.properties
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
 
+# terraform
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/crash.log
+infra/*.tfplan
+infra/*.tfvars
+
 /.env
 /.idea
 /.openidea/
